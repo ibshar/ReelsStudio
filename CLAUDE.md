@@ -41,13 +41,13 @@ MP4.
 
 ```bash
 npm run dev          # human-operated foreground preview (blocks until stopped)
-npx hyperframes preview --background  # agent-safe persistent Studio preview
+HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes preview --background reels/<reel-slug>  # agent-safe persistent Studio preview for a reel
 npx hyperframes preview --status      # verify the persistent preview is listening
 npx hyperframes preview --stop        # stop it when review is finished
 npx hyperframes memory --json         # what the person asked agents to remember, on every project
-npx hyperframes check  # lint + runtime + layout + motion + contrast (one command)
-npx hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
-npm run render       # render to MP4
+HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes check reels/<reel-slug>        # lint + runtime + layout + motion + contrast (one command)
+HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes snapshot reels/<reel-slug> --at 1,3,5  # PNG frames at those seconds, to look at before rendering
+HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes render reels/<reel-slug> -o Export/<ReelName>.mp4  # render to a unique named MP4 in Export/
 npm run share        # share a rendered video for review and get a link
 npx hyperframes lint --verbose  # include info-level findings
 npx hyperframes lint --json     # machine-readable output for CI
@@ -83,12 +83,49 @@ Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `tro
 https://hyperframes.heygen.com/llms.txt
 ```
 
-## Project Structure
+## Per-Reel Project Isolation & Export Rules (MANDATORY)
 
-- `index.html` — main composition (root timeline)
-- `compositions/` — sub-compositions referenced via `data-composition-src`
-- `meta.json` — project metadata (id, name)
-- `transcript.json` — whisper word-level transcript (if generated)
+This workspace generates multiple Instagram Reels from individual prompts. **Never overwrite existing reels, root shared tooling, or previous exports.**
+
+1. **Create a dedicated folder per video prompt**:
+   - Place every new reel inside `reels/<reel-slug>/` using a descriptive kebab-case slug (e.g. `reels/quantum-entanglement/`).
+   - If `reels/<reel-slug>/` already exists and the prompt is for a *new* video (not editing that reel), choose a distinct slug (e.g. append `-2` or a date/topic qualifier).
+   - Keep all reel-specific files inside `reels/<reel-slug>/`:
+     - `reels/<reel-slug>/index.html` — main `1080×1920` composition (root timeline)
+     - `reels/<reel-slug>/compositions/` — sub-compositions referenced via `data-composition-src`
+     - `reels/<reel-slug>/assets/` — reel-specific `voice/`, `audio/`, `captions/transcript.json`, and `media/`
+     - `reels/<reel-slug>/meta.json` & `reels/<reel-slug>/hyperframes.json`
+     - `reels/<reel-slug>/scripts/` — any reel-specific generator scripts (do not put reel-specific generators in root `scripts/`)
+   - Do **not** place new reel-specific compositions, voiceovers, transcripts, or generated scripts in the workspace root (`index.html`, `compositions/`, `assets/voice/`, `assets/captions/`, `scripts/`).
+
+2. **Reuse common workspace resources**:
+   - Use the shared Python environment (`.venv/`) and shared `node_modules/` / `hyperframes` CLI from the workspace root.
+   - Use the shared `scripts/audio_pipeline.py` CLI by passing reel-specific paths:
+     ```bash
+     .venv/bin/python scripts/audio_pipeline.py tts \
+       --text "..." \
+       --out reels/<reel-slug>/assets/voice/narration.wav \
+       --transcript-out reels/<reel-slug>/assets/captions/transcript.json
+     ```
+   - Reuse shared assets and references at the root: `Style Reference/`, `Raw Footage/`, and any shared assets under `assets/shared/` (never duplicate large shared libraries unnecessarily).
+   - Follow `.agents/rules/reel-style.md` for visual identity, transitions, animations, typography, and `-14.2 LUFS` sound design.
+
+3. **Run HyperFrames commands against `reels/<reel-slug>`**:
+   - Always pass the reel folder path (`reels/<reel-slug>`) to `hyperframes check`, `snapshot`, `preview`, and `render` instead of running root `npm run render` (which targets root `.` and `Export/output.mp4`).
+
+4. **Name and export safely to `Export/` (never overwrite)**:
+   - Give every rendered video a clear, descriptive filename in `Export/` (e.g. `Export/QuantumEntanglement.mp4` or `Export/quantum-entanglement.mp4`; never generic `Export/output.mp4`).
+   - Before rendering, check `Export/` for an existing file with that name. If `Export/<ReelName>.mp4` already exists, increment or suffix it (e.g. `Export/<ReelName>_v2.mp4`, `_v3.mp4`, or `Export/<ReelName>_YYYYMMDD-HHMMSS.mp4`) so an existing export is **never** overwritten.
+
+## Workspace & Reel Project Structure
+
+- `reels/<reel-slug>/` — isolated folder for each generated reel (`index.html`, `compositions/`, `assets/`, `meta.json`, `hyperframes.json`, optional `scripts/`)
+- `scripts/audio_pipeline.py` — shared Edge TTS + FFmpeg + Whisper pipeline
+- `Style Reference/` — shared visual/motion/sound reference videos
+- `Raw Footage/` — shared source footage pool
+- `assets/shared/` — shared reusable fonts, SFX, BGM beds, or brand assets (when present)
+- `Export/` — final named MP4 outputs (never overwrite existing files)
+- `.agents/rules/reel-style.md` — mandatory ReelsStudio style sheet
 
 ## Linting — ALWAYS RUN AFTER CHANGES
 
@@ -117,3 +154,5 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+7. **Full-height 9:16 framing & multi-prop richness** (per `.agents/rules/reel-style.md`): Center hero visuals at `X = 540` and utilize the entire `1080×1920` frame vertically (top badge `Y: 185–350`, upper/mid hero `Y: 390–1190`, lower prop console `Y: 1200–1405`, captions `Y: 1455–1610`, bottom perspective horizon/telemetry `Y: 1640–1920`) with layered supporting props (scrubbers, sparklines, equalizers, meters, milestone cards).
+8. **SVG GSAP & Font Guards**: Never animate `x`/`y`/`scale` on an SVG `<g>` that already has `transform="translate(...)"` (wrap with an outer `<g transform="...">` and animate the inner `<g>`), keep readable text `>= 28px`, keep rotating SVG rings separate from horizontal labels, and use HyperFrames-mapped font families (`"Oswald"`, `"League Gothic"`, `"Inter"`) rather than unmapped OS fonts like `Impact`.

@@ -49,11 +49,14 @@ Use a deep cosmic void ground with bioluminescent neon/amber highlights so white
 Maintain `90px` (`~8.3%`) horizontal safe margins (`max-width: 900px` centered) and keep critical UI clear of platform chrome (`Y < 160px` and `Y > 1680px`). Choose one of two layout modes:
 
 ### Mode A: Full-Bleed Cosmic Explainer (Default — Samples 1, 3, 4)
-- **Top Callout / Badge Zone (`Y: 180px–380px`, `9%–20%`)**: Optional bold condensed chapter/dimension/stat badge (e.g., `3D`, `5D · 32`, `2026`), `72–96px` uppercase `--font-display` in `--accent-amber`, `2px` dark outline / heavy shadow (`0 6px 20px rgba(0,0,0,0.85)`).
-- **Hero Visual Stage (`Y: 420px–1380px`, `22%–72%`)**: Centered vector geometry, particle simulations, or 9:16 cosmic b-roll.
-- **Caption Zone (`Y: 1460px–1620px`, `76%–84%`)**: `1–4` words per beat, centered horizontally. Pick **one** caption treatment per reel:
-  1. **Condensed Punch (Sample 4)**: `--font-display`, `58–68px`, uppercase, tight leading (`1.05`), `#ffffff` with key numbers/words in `--accent-amber` and crisp dark drop shadow (`0 4px 16px rgba(0,0,0,0.9)`).
-  2. **Karaoke Pill (Sample 3)**: `--font-body`, `40–46px`, `font-weight: 700`, sentence case inside `--bg-pill` (`border-radius: 12px`, `padding: 10px 22px`); spoken words `--ink-primary`, upcoming words `--ink-muted`.
+- **Full-Height Vertical Balance (Mandatory)**: Never cluster content only in the upper half (`Y < 1200px`) and leave the lower half empty. Center hero visuals at `X = 540` and populate the entire `1080×1920` canvas across layered vertical bands:
+  - **Top Callout / Badge Zone (`Y: 185px–350px`)**: Bold condensed chapter/dimension/stat badge (`58–68px` uppercase `--font-display` in `--accent-amber` + expanding accent bar, `data-layout-allow-safe-zone="true"`), `2px` dark outline / heavy shadow (`0 6px 20px rgba(0,0,0,0.85)`).
+  - **Upper & Mid Hero Visual Stage (`Y: 390px–1190px`)**: Multi-layered centerpiece geometry (neural cores, probability trees, orbital astrolabes, oscilloscopes, compasses) plus timeline scrubbers and telemetry/comparison cards.
+  - **Lower Prop Console (`Y: 1200px–1405px`)**: Supporting animated props (e.g., spectrum equalizers, daily habit sequence strips, rule-breaker trigger cards, milestone beacons, `data-layout-allow-safe-zone="true"` when needed).
+  - **Caption Zone (`Y: 1455px–1610px`)**: `1–4` words per beat, centered horizontally (`data-layout-allow-safe-zone="true"`). Pick **one** caption treatment per reel:
+    1. **Condensed Punch (Sample 4)**: `--font-display`, `58–68px`, uppercase, tight leading (`1.05`), `#ffffff` with key numbers/words in `--accent-amber` and crisp dark drop shadow (`0 4px 16px rgba(0,0,0,0.9)`).
+    2. **Karaoke Pill (Sample 3)**: `--font-body`, `40–46px`, `font-weight: 700`, sentence case inside `--bg-pill` (`border-radius: 12px`, `padding: 10px 22px`); spoken words `--ink-primary`, upcoming words `--ink-muted`.
+  - **Bottom Ambient Horizon (`Y: 1640px–1920px`, `data-layout-ignore="true"`)**: Perspective floor grid, subtle global timeline progress bar, full-height side telemetry ruler rails (`X = 58` / `1022`), and multi-depth parallax bokeh/starfield so the bottom frame has visual depth without obstructing platform chrome.
 
 ### Mode B: Letterboxed Hook-Title Explainer (Sample 2 — for 16:9 physics/diagrams)
 - **Top Black Bar (`Y: 0–540px`)**: Pure `--bg-void` with a persistent 2–3 line centered hook title at `Y: 220px–470px` (`--font-display` or heavy sans, `48–56px`, `--ink-primary`).
@@ -85,6 +88,10 @@ Match transition type to narrative beat; never use slow cheesy wipes or unmotiva
    - Phrase swap: `0.10s–0.15s` crossfade (`opacity: 0 → 1`, `y: 6px → 0`, `power2.out`), locked to Whisper word timestamps.
    - Word highlight flip: Instant (`0s–0.05s`) color change (`--ink-muted → --ink-primary` or `--ink-primary → --accent-amber`) at exact word `start` time.
 5. **Outro Brand Pill**: In the final `2.0s–3.0s`, fade in a minimal channel badge (`rgba(20, 22, 34, 0.85)`, `1px solid rgba(255,255,255,0.12)`, `border-radius: 999px`) over `0.25s`.
+6. **Multi-Prop Density & SVG/GSAP Guards**:
+   - Pair every primary visual centerpiece with supporting animated props (timeline scrubbers, equalizer bars, mini sparklines, severity/entropy meters, orbiting satellites, scatter particles, milestone cards) to avoid sparse or overly simple scenes.
+   - **SVG `transform` Wrapper Rule**: Never animate `x`, `y`, or `scale` on an SVG `<g>` that has an inline `transform="translate(...)"` attribute — GSAP overwrites it with `translate(0,0)`. Wrap with an outer `<g transform="translate(x, y)">` and animate an inner `<g id="...">`.
+   - **Readable Type & Deterministic Fonts**: Keep all readable text `>= 28px` (or mark purely decorative elements with `data-layout-ignore="true"`), keep rotated SVG rings separate from horizontal text labels, and use HyperFrames-mapped font families (`"Oswald"`, `"League Gothic"`, `"Inter"`, `"Montserrat"`, `"Roboto"`) instead of unmapped OS fonts like `Impact`.
 
 ---
 
@@ -113,8 +120,12 @@ Every reel MUST layer three distinct audio stems and hit the master loudness tar
 
 ---
 
-## 6. HyperFrames Execution Checklist
+## 6. Per-Reel Isolation & HyperFrames Execution Checklist
 
-- Build compositions at `1080×1920` (`data-width="1080" data-height="1920"`) with GSAP `window.__timelines` and deterministic timing driven by `assets/captions/transcript.json`.
-- Normalize raw voiceover via `npm run tts` / `scripts/audio_pipeline.py`, then mix BGM + SFX + VO and verify final render with `ffmpeg -af ebur128=peak=true` to confirm `-14.0` to `-14.5 LUFS` and `<= -0.3 dBFS` true peak.
-- Always run `npx hyperframes check` and inspect `npx hyperframes snapshot` frames before final `npm run render`.
+- **Dedicated Reel Folder**: Create an isolated folder `reels/<reel-slug>/` for every new video prompt (`index.html`, `compositions/`, `assets/`, `meta.json`, `hyperframes.json`, and any reel-specific `scripts/`). Reuse shared workspace tools (`.venv/`, `node_modules/`, `scripts/audio_pipeline.py`, `Style Reference/`, `Raw Footage/`, `assets/shared/`) without modifying or overwriting other reels.
+- **Composition**: Build at `1080×1920` (`data-width="1080" data-height="1920"`) with GSAP `window.__timelines` and deterministic timing driven by `reels/<reel-slug>/assets/captions/transcript.json`.
+- **Audio Pipeline**: Generate and normalize raw voiceover via `.venv/bin/python scripts/audio_pipeline.py tts --out reels/<reel-slug>/assets/voice/narration.wav --transcript-out reels/<reel-slug>/assets/captions/transcript.json`, mix BGM + SFX + VO inside `reels/<reel-slug>/assets/audio/`, and verify final render with `ffmpeg -af ebur128=peak=true` to confirm `-14.0` to `-14.5 LUFS` and `<= -0.3 dBFS` true peak.
+- **Verify & Render Without Overwriting**:
+  - Run `HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes check reels/<reel-slug>` and inspect `HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes snapshot reels/<reel-slug> --at ...` frames first.
+  - Check `Export/` before rendering and pick a unique descriptive filename `Export/<ReelName>.mp4` (if `<ReelName>.mp4` exists, suffix `_v2`, `_v3`, or `_YYYYMMDD-HHMMSS` — never overwrite an existing video or render to generic `Export/output.mp4`).
+  - Render via `HYPERFRAMES_CHROME_SANDBOX=0 npx hyperframes render reels/<reel-slug> -o Export/<ReelName>.mp4`.
