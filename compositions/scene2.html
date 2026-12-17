@@ -1,0 +1,129 @@
+<template id="scene2-template">
+  <div data-composition-id="scene2" data-width="1080" data-height="1920" data-duration="10.00">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+      <!-- Phase A: Full-Height 14-Branch Monte Carlo Probability Tree (Y: 410..1385) -->
+      <g id="s2-tree">
+        <g stroke-width="2.5" fill="none" data-layout-ignore="true">
+          <path d="M 540 1160 C 540 940 220 800 130 510" stroke="#8fc4ee" class="glow-cyan" />
+          <path d="M 540 1160 C 540 940 270 770 205 470" stroke="#8fc4ee" />
+          <path d="M 540 1160 C 540 920 330 740 290 445" stroke="#b59bff" />
+          <path d="M 540 1160 C 540 900 395 720 375 430" stroke="#8fc4ee" />
+          <path d="M 540 1160 C 540 890 465 710 460 420" stroke="#b59bff" />
+          <path d="M 540 1160 C 540 885 540 700 540 415" stroke="#8fc4ee" class="glow-cyan" />
+          <path d="M 540 1160 C 540 890 615 710 620 420" stroke="#b59bff" />
+          <path d="M 540 1160 C 540 900 685 720 705 430" stroke="#8fc4ee" />
+          <path d="M 540 1160 C 540 920 750 740 790 445" stroke="#b59bff" />
+          <path d="M 540 1160 C 540 940 810 770 875 470" stroke="#f26b8a" />
+          <path d="M 540 1160 C 540 940 860 800 950 510" stroke="#ffbd40" class="glow-amber" />
+        </g>
+
+        <!-- Endpoint Probability Nodes -->
+        <g id="s2-tree-nodes">
+          <circle cx="130" cy="510" r="10" fill="#8fc4ee" />
+          <circle cx="205" cy="470" r="10" fill="#8fc4ee" />
+          <circle cx="290" cy="445" r="10" fill="#b59bff" />
+          <circle cx="375" cy="430" r="10" fill="#8fc4ee" />
+          <circle cx="460" cy="420" r="10" fill="#b59bff" />
+          <circle cx="540" cy="415" r="12" fill="#8fc4ee" class="glow-cyan" />
+          <circle cx="620" cy="420" r="10" fill="#b59bff" />
+          <circle cx="705" cy="430" r="10" fill="#8fc4ee" />
+          <circle cx="790" cy="445" r="10" fill="#b59bff" />
+          <circle cx="875" cy="470" r="10" fill="#f26b8a" />
+          <circle cx="950" cy="510" r="13" fill="#ffbd40" class="glow-amber" />
+        </g>
+
+        <!-- Origin Core -->
+        <circle cx="540" cy="1160" r="24" fill="rgba(143, 196, 238, 0.20)" stroke="#8fc4ee" stroke-width="2" />
+        <circle cx="540" cy="1160" r="12" fill="#ffffff" class="glow-cyan" />
+
+        <!-- Lower Simulation Console Prop (Y: 1235..1385) -->
+        <g transform="translate(110, 1235)" data-layout-allow-safe-zone="true">
+          <rect width="860" height="145" rx="18" fill="rgba(12, 16, 29, 0.90)" stroke="rgba(143, 196, 238, 0.35)" stroke-width="2" />
+          <text x="32" y="54" class="hud-lbl" fill="#8fc4ee">10,000 FUTURES</text>
+          <text x="828" y="54" text-anchor="end" class="hud-lbl" fill="#ffbd40">3.0 SEC</text>
+          <rect x="32" y="84" width="796" height="22" rx="11" fill="rgba(255, 255, 255, 0.10)" />
+          <rect id="s2-sim-bar" x="32" y="84" width="796" height="22" rx="11" fill="#8fc4ee" />
+        </g>
+      </g>
+
+      <!-- Phase B: 82% Convergence Vortex + Telemetry Cards (Y: 420..1395) -->
+      <g id="s2-loop-group" opacity="0">
+        <g transform="translate(540, 685)">
+          <circle r="245" fill="none" stroke="rgba(181, 155, 255, 0.18)" stroke-width="2" stroke-dasharray="6 10" />
+          <circle r="200" fill="rgba(12, 16, 29, 0.88)" stroke="rgba(242, 107, 138, 0.25)" stroke-width="18" />
+          <g id="s2-loop-spinner">
+            <circle r="200" fill="none" stroke="#f26b8a" stroke-width="18" stroke-dasharray="1030 225" stroke-linecap="round" class="glow-coral" />
+            <circle r="154" fill="none" stroke="#8fc4ee" stroke-width="2.5" stroke-dasharray="10 10" opacity="0.7" />
+            <circle cx="0" cy="-200" r="12" fill="#ffffff" stroke="#f26b8a" stroke-width="4" />
+            <circle cx="173" cy="100" r="9" fill="#ffbd40" />
+            <circle cx="-173" cy="100" r="9" fill="#8fc4ee" />
+          </g>
+          <text x="0" y="18" text-anchor="middle" class="pct-hero">82%</text>
+          <text x="0" y="72" text-anchor="middle" class="hud-lbl" fill="#f26b8a">SAME LOOP</text>
+        </g>
+
+        <!-- 3 Rich Telemetry Cards with Animated Severity Bars (Y: 970..1385) -->
+        <g id="s2-stat-1" opacity="0" data-layout-allow-safe-zone="true">
+          <rect x="110" y="975" width="860" height="118" rx="16" fill="rgba(12, 16, 29, 0.92)" stroke="rgba(143, 196, 238, 0.45)" stroke-width="2" />
+          <text x="145" y="1024" class="stat-txt">SCREEN TIME</text>
+          <text x="935" y="1024" text-anchor="end" class="stat-val" fill="#f26b8a">+34% YR/YR</text>
+          <rect x="145" y="1048" width="790" height="16" rx="8" fill="rgba(255, 255, 255, 0.10)" />
+          <rect id="s2-m1" x="145" y="1048" width="610" height="16" rx="8" fill="#8fc4ee" />
+        </g>
+
+        <g id="s2-stat-2" opacity="0" data-layout-allow-safe-zone="true">
+          <rect x="110" y="1115" width="860" height="118" rx="16" fill="rgba(12, 16, 29, 0.92)" stroke="rgba(242, 107, 138, 0.55)" stroke-width="2" />
+          <text x="145" y="1164" class="stat-txt">BURNOUT RISK</text>
+          <text x="935" y="1164" text-anchor="end" class="stat-val" fill="#f26b8a">CRITICAL · 88%</text>
+          <rect x="145" y="1188" width="790" height="16" rx="8" fill="rgba(255, 255, 255, 0.10)" />
+          <rect id="s2-m2" x="145" y="1188" width="695" height="16" rx="8" fill="#f26b8a" />
+        </g>
+
+        <g id="s2-stat-3" opacity="0" data-layout-allow-safe-zone="true">
+          <rect x="110" y="1255" width="860" height="118" rx="16" fill="rgba(12, 16, 29, 0.92)" stroke="rgba(255, 189, 64, 0.55)" stroke-width="2" />
+          <text x="145" y="1304" class="stat-txt">CORE GOALS</text>
+          <text x="935" y="1304" text-anchor="end" class="stat-val" fill="#ffbd40">PUSHED TO 2028</text>
+          <rect x="145" y="1328" width="790" height="16" rx="8" fill="rgba(255, 255, 255, 0.10)" />
+          <rect id="s2-m3" x="145" y="1328" width="540" height="16" rx="8" fill="#ffbd40" />
+        </g>
+      </g>
+    </svg>
+    <style>
+      [data-composition-id="scene2"] svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      [data-composition-id="scene2"] .hud-lbl { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.12em; }
+      [data-composition-id="scene2"] .pct-hero { font-family: "Oswald", "League Gothic", "Inter", sans-serif; font-size: 118px; font-weight: 700; fill: #ffffff; }
+      [data-composition-id="scene2"] .stat-txt { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; fill: #ffffff; letter-spacing: 0.08em; }
+      [data-composition-id="scene2"] .stat-val { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
+      [data-composition-id="scene2"] .glow-cyan { filter: drop-shadow(0 0 8px rgba(143, 196, 238, 0.55)); }
+      [data-composition-id="scene2"] .glow-amber { filter: drop-shadow(0 0 10px rgba(255, 189, 64, 0.65)); }
+      [data-composition-id="scene2"] .glow-coral { filter: drop-shadow(0 0 12px rgba(242, 107, 138, 0.58)); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const q = (s) => '[data-composition-id="scene2"] ' + s;
+
+        tl.fromTo(q("#s2-tree"), { opacity: 0, scale: 0.90, transformOrigin: "540px 1160px" }, { opacity: 1, scale: 1.03, duration: 3.6, ease: "power2.out" }, 0);
+        tl.fromTo(q("#s2-sim-bar"), { scaleX: 0.04, transformOrigin: "left center" }, { scaleX: 1, duration: 3.2, ease: "power2.out" }, 0.15);
+        tl.to(q("#s2-tree-nodes"), { y: -10, duration: 3.4, ease: "sine.inOut" }, 0.2);
+        tl.to(q("#s2-tree"), { opacity: 0, scale: 0.92, duration: 0.28, ease: "power2.in" }, 3.65);
+
+        tl.fromTo(q("#s2-loop-group"), { opacity: 0, scale: 0.92, transformOrigin: "540px 685px" }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.3)" }, 3.91);
+        tl.to(q("#s2-loop-spinner"), { rotation: 185, transformOrigin: "50% 50%", duration: 6.09, ease: "none" }, 3.91);
+
+        tl.fromTo(q("#s2-stat-1"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 6.45);
+        tl.fromTo(q("#s2-m1"), { scaleX: 0.05, transformOrigin: "left center" }, { scaleX: 1, duration: 0.65, ease: "power2.out" }, 6.55);
+
+        tl.fromTo(q("#s2-stat-2"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 7.68);
+        tl.fromTo(q("#s2-m2"), { scaleX: 0.05, transformOrigin: "left center" }, { scaleX: 1, duration: 0.65, ease: "power2.out" }, 7.78);
+
+        tl.fromTo(q("#s2-stat-3"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 8.74);
+        tl.fromTo(q("#s2-m3"), { scaleX: 0.05, transformOrigin: "left center" }, { scaleX: 1, duration: 0.65, ease: "power2.out" }, 8.84);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene2"] = tl;
+      })();
+    </script>
+  </div>
+</template>

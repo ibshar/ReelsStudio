@@ -1,0 +1,20 @@
+{
+  "name": "reels-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ReelsStudio video engine powered by HyperFrames, FFmpeg, Whisper, and Edge TTS",
+  "scripts": {
+    "dev": "HYPERFRAMES_CHROME_SANDBOX=0 hyperframes preview",
+    "check": "HYPERFRAMES_CHROME_SANDBOX=0 hyperframes check",
+    "lint": "hyperframes lint",
+    "doctor": "hyperframes doctor",
+    "render": "HYPERFRAMES_CHROME_SANDBOX=0 hyperframes render -o Export/output.mp4",
+    "share": "hyperframes share",
+    "tts": ".venv/bin/python scripts/audio_pipeline.py tts",
+    "transcribe": ".venv/bin/python scripts/audio_pipeline.py transcribe"
+  },
+  "dependencies": {
+    "hyperframes": "^0.10.46"
+  }
+}

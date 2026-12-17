@@ -1,0 +1,48 @@
+<template id="transitions-template">
+  <div data-composition-id="transitions" data-width="1080" data-height="1920" data-duration="46.50">
+    <div id="bloom-overlay"></div>
+    <div id="flash-overlay"></div>
+    <style>
+      [data-composition-id="transitions"] #bloom-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, rgba(220, 244, 255, 0.95) 0%, rgba(143, 196, 238, 0.65) 36%, rgba(6, 7, 18, 0) 76%);
+        opacity: 0;
+      }
+      [data-composition-id="transitions"] #flash-overlay {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const flashEl = '[data-composition-id="transitions"] #flash-overlay';
+        const bloomEl = '[data-composition-id="transitions"] #bloom-overlay';
+
+        function triggerFlash(t, peak) {
+          tl.to(flashEl, { opacity: peak, duration: 0.04, ease: "none" }, t);
+          tl.to(flashEl, { opacity: 0, duration: 0.11, ease: "power2.out" }, t + 0.04);
+        }
+
+        triggerFlash(6.95, 0.25);
+        triggerFlash(10.86, 0.22);
+        triggerFlash(17.00, 0.24);
+        triggerFlash(28.50, 0.22);
+        triggerFlash(40.26, 0.28);
+
+        tl.to(bloomEl, { opacity: 0.42, duration: 0.18, ease: "power2.in" }, 23.87);
+        tl.to(bloomEl, { opacity: 0, duration: 0.34, ease: "power3.out" }, 24.05);
+
+        tl.to(bloomEl, { opacity: 0.50, duration: 0.22, ease: "power2.in" }, 34.53);
+        tl.to(bloomEl, { opacity: 0, duration: 0.38, ease: "power3.out" }, 34.75);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["transitions"] = tl;
+      })();
+    </script>
+  </div>
+</template>

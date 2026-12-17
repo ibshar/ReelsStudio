@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+.hyperframes/
+__pycache__/
+*.pyc
+.DS_Store
+Export/*.mp4
+Export/*.webm
+!Export/.gitkeep
+*.mp4
+*.wav

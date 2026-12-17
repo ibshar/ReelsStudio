@@ -1,0 +1,101 @@
+<template id="badges-template">
+  <div data-composition-id="badges" data-width="1080" data-height="1920" data-duration="43.65">
+    <div class="badge-stage" data-layout-allow-safe-zone="true">
+      <div id="badge-1" class="top-badge">
+        <span class="badge-kicker">INPUT · 1,095 DAYS OF DATA</span>
+        <span class="badge-title">PREDICTING MY 2027</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-2" class="top-badge">
+        <span class="badge-kicker">10,000 FUTURES SIMULATED</span>
+        <span class="badge-title">82% SAME LOOP</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-3" class="top-badge">
+        <span class="badge-kicker">BEHAVIORAL MIRROR</span>
+        <span class="badge-title">AUTOPILOT VS CHOICE</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-4" class="top-badge">
+        <span class="badge-kicker">COUNTER-EXPERIMENT</span>
+        <span class="badge-title">94% TO PURE NOISE</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-5" class="top-badge">
+        <span class="badge-kicker">THE REAL INSIGHT</span>
+        <span class="badge-title">2027 · UNWRITTEN</span>
+        <div class="badge-bar"></div>
+      </div>
+    </div>
+    <style>
+      [data-composition-id="badges"] .badge-stage {
+        position: absolute;
+        top: 190px;
+        left: 90px;
+        width: 900px;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-composition-id="badges"] .top-badge {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        max-width: 860px;
+      }
+      [data-composition-id="badges"] .badge-kicker {
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8fc4ee;
+        text-shadow: 0 4px 14px rgba(0, 0, 0, 0.94);
+      }
+      [data-composition-id="badges"] .badge-title {
+        font-family: "Oswald", "League Gothic", "Inter", sans-serif;
+        font-size: 66px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.04;
+        text-transform: uppercase;
+        color: #ffbd40;
+        text-shadow: 0 6px 22px rgba(0, 0, 0, 0.96);
+      }
+      [data-composition-id="badges"] .badge-bar {
+        width: 240px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(143, 196, 238, 0), #8fc4ee, #ffbd40, rgba(255, 189, 64, 0));
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        function showBadge(sel, start, end) {
+          const el = '[data-composition-id="badges"] ' + sel;
+          const bar = el + ' .badge-bar';
+          tl.set(el, { visibility: "visible", opacity: 0, scale: 0.88, y: 10 }, start);
+          tl.to(el, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(1.4)" }, start);
+          tl.fromTo(bar, { scaleX: 0.1, transformOrigin: "center center" }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, start + 0.05);
+          tl.to(el, { opacity: 0, scale: 0.96, y: -6, duration: 0.12, ease: "power2.in" }, end - 0.12);
+          tl.set(el, { visibility: "hidden" }, end);
+        }
+        showBadge("#badge-1", 0.05, 6.85);
+        showBadge("#badge-2", 6.95, 16.90);
+        showBadge("#badge-3", 17.00, 23.95);
+        showBadge("#badge-4", 24.05, 34.65);
+        showBadge("#badge-5", 34.75, 43.60);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["badges"] = tl;
+      })();
+    </script>
+  </div>
+</template>

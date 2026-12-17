@@ -1,0 +1,6 @@
+edge-tts
+faster-whisper
+av>=11,<17
+openai-whisper
+# CPU-only PyTorch (installed via --index-url https://download.pytorch.org/whl/cpu)
+torch
