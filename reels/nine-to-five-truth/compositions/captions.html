@@ -1,0 +1,101 @@
+<template id="captions-template">
+  <div data-composition-id="captions" data-width="1080" data-height="1920" data-duration="51.80">
+    <div id="caption-stage" data-layout-allow-safe-zone="true"></div>
+    <div id="outro-wrap" data-layout-allow-safe-zone="true">
+      <div id="outro-stamp">9-TO-5 · BUILD YOUR LAUNCHPAD</div>
+    </div>
+    <style>
+      [data-composition-id="captions"] #caption-stage {
+        position: absolute;
+        top: 1455px;
+        left: 90px;
+        width: 900px;
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-composition-id="captions"] .caption-line {
+        position: absolute;
+        max-width: 880px;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+      }
+      [data-composition-id="captions"] .cap-word {
+        display: inline-block;
+        font-family: "Oswald", "League Gothic", "Inter", sans-serif;
+        font-size: 62px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin: 0 9px;
+        color: rgba(245, 240, 230, 0.56);
+        text-shadow: 0 6px 22px rgba(0, 0, 0, 0.96);
+      }
+      [data-composition-id="captions"] #outro-wrap {
+        position: absolute;
+        top: 1465px;
+        left: 90px;
+        width: 900px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-composition-id="captions"] #outro-stamp {
+        padding: 16px 36px;
+        border-radius: 12px;
+        background: rgba(232, 184, 75, 0.16);
+        border: 1.5px solid rgba(232, 184, 75, 0.58);
+        font-family: "Oswald", "League Gothic", "Inter", sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: 0.10em;
+        text-transform: uppercase;
+        color: #f5f0e6;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const CAPTION_BEATS = [{"id": 0, "start": 0.0, "end": 1.24, "words": [{"text": "Everyone", "start": 0.0, "end": 0.34, "accent": false}, {"text": "online", "start": 0.34, "end": 0.84, "accent": false}, {"text": "says", "start": 0.84, "end": 1.22, "accent": false}]}, {"id": 1, "start": 1.22, "end": 2.82, "words": [{"text": "a", "start": 1.22, "end": 1.34, "accent": false}, {"text": "9-to-5", "start": 1.34, "end": 2.52, "accent": true}, {"text": "is", "start": 2.52, "end": 2.8, "accent": false}]}, {"id": 2, "start": 2.8, "end": 3.26, "words": [{"text": "a", "start": 2.8, "end": 2.9, "accent": false}, {"text": "trap.", "start": 2.9, "end": 3.24, "accent": true}]}, {"id": 3, "start": 3.24, "end": 4.54, "words": [{"text": "trade", "start": 3.24, "end": 3.88, "accent": false}, {"text": "your", "start": 3.88, "end": 4.06, "accent": false}, {"text": "hours", "start": 4.06, "end": 4.52, "accent": true}]}, {"id": 4, "start": 4.52, "end": 5.82, "words": [{"text": "fund", "start": 4.52, "end": 5.02, "accent": true}, {"text": "someone", "start": 5.02, "end": 5.38, "accent": false}, {"text": "else's", "start": 5.38, "end": 5.8, "accent": false}]}, {"id": 5, "start": 5.8, "end": 7.16, "words": [{"text": "dream,", "start": 5.8, "end": 6.14, "accent": true}, {"text": "and", "start": 6.14, "end": 6.8, "accent": false}, {"text": "dread", "start": 6.8, "end": 7.14, "accent": false}]}, {"id": 6, "start": 7.14, "end": 8.12, "words": [{"text": "every", "start": 7.14, "end": 7.72, "accent": false}, {"text": "Monday.", "start": 7.72, "end": 8.1, "accent": true}]}, {"id": 7, "start": 8.1, "end": 9.46, "words": [{"text": "sounds", "start": 8.1, "end": 8.94, "accent": false}, {"text": "bleak...", "start": 8.94, "end": 9.44, "accent": true}]}, {"id": 8, "start": 9.44, "end": 10.4, "words": [{"text": "until", "start": 9.44, "end": 10.12, "accent": false}, {"text": "you", "start": 10.12, "end": 10.24, "accent": false}, {"text": "look", "start": 10.24, "end": 10.38, "accent": false}]}, {"id": 9, "start": 10.38, "end": 10.72, "words": [{"text": "at", "start": 10.38, "end": 10.48, "accent": false}, {"text": "the", "start": 10.48, "end": 10.52, "accent": false}, {"text": "real", "start": 10.52, "end": 10.7, "accent": true}]}, {"id": 10, "start": 10.7, "end": 11.98, "words": [{"text": "math.", "start": 10.7, "end": 11.14, "accent": true}, {"text": "a", "start": 11.66, "end": 11.76, "accent": false}, {"text": "steady", "start": 11.76, "end": 11.96, "accent": false}]}, {"id": 11, "start": 11.96, "end": 13.16, "words": [{"text": "job", "start": 11.96, "end": 12.28, "accent": false}, {"text": "actually", "start": 12.28, "end": 12.82, "accent": false}, {"text": "hands", "start": 12.82, "end": 13.14, "accent": false}]}, {"id": 12, "start": 13.14, "end": 14.56, "words": [{"text": "you", "start": 13.14, "end": 13.3, "accent": false}, {"text": "three", "start": 13.3, "end": 13.76, "accent": true}, {"text": "unfair", "start": 13.76, "end": 14.54, "accent": true}]}, {"id": 13, "start": 14.54, "end": 16.02, "words": [{"text": "advantages:", "start": 14.54, "end": 15.08, "accent": true}, {"text": "zero", "start": 15.08, "end": 16.0, "accent": true}]}, {"id": 14, "start": 16.0, "end": 17.38, "words": [{"text": "client-chasing", "start": 16.0, "end": 16.86, "accent": true}, {"text": "chaos,", "start": 16.86, "end": 17.36, "accent": true}]}, {"id": 15, "start": 17.36, "end": 18.94, "words": [{"text": "guaranteed", "start": 17.36, "end": 18.16, "accent": true}, {"text": "cash", "start": 18.16, "end": 18.62, "accent": true}, {"text": "flow", "start": 18.62, "end": 18.92, "accent": true}]}, {"id": 16, "start": 18.92, "end": 20.08, "words": [{"text": "every", "start": 18.92, "end": 19.4, "accent": false}, {"text": "two", "start": 19.4, "end": 19.66, "accent": false}, {"text": "weeks,", "start": 19.66, "end": 20.06, "accent": false}]}, {"id": 17, "start": 20.06, "end": 20.98, "words": [{"text": "and", "start": 20.06, "end": 20.56, "accent": false}, {"text": "nights", "start": 20.56, "end": 20.82, "accent": false}, {"text": "where", "start": 20.82, "end": 20.96, "accent": false}]}, {"id": 18, "start": 20.96, "end": 21.56, "words": [{"text": "your", "start": 20.96, "end": 21.08, "accent": false}, {"text": "brain", "start": 21.08, "end": 21.32, "accent": false}, {"text": "gets", "start": 21.32, "end": 21.54, "accent": false}]}, {"id": 19, "start": 21.54, "end": 22.36, "words": [{"text": "to", "start": 21.54, "end": 21.68, "accent": false}, {"text": "log", "start": 21.68, "end": 21.84, "accent": true}, {"text": "off.", "start": 21.84, "end": 22.2, "accent": true}]}, {"id": 20, "start": 22.64, "end": 23.08, "words": [{"text": "so", "start": 22.64, "end": 22.8, "accent": false}, {"text": "why", "start": 22.8, "end": 22.96, "accent": false}, {"text": "does", "start": 22.96, "end": 23.06, "accent": false}]}, {"id": 21, "start": 23.06, "end": 23.48, "words": [{"text": "it", "start": 23.06, "end": 23.12, "accent": false}, {"text": "feel", "start": 23.12, "end": 23.3, "accent": false}, {"text": "like", "start": 23.3, "end": 23.46, "accent": false}]}, {"id": 22, "start": 23.46, "end": 24.04, "words": [{"text": "a", "start": 23.46, "end": 23.58, "accent": false}, {"text": "cage?", "start": 23.58, "end": 24.02, "accent": true}]}, {"id": 23, "start": 24.02, "end": 25.36, "words": [{"text": "because", "start": 24.02, "end": 24.66, "accent": false}, {"text": "people", "start": 24.66, "end": 24.94, "accent": false}, {"text": "rarely", "start": 24.94, "end": 25.34, "accent": false}]}, {"id": 24, "start": 25.34, "end": 26.32, "words": [{"text": "hate", "start": 25.34, "end": 25.76, "accent": false}, {"text": "the", "start": 25.76, "end": 25.88, "accent": false}, {"text": "schedule.", "start": 25.88, "end": 26.3, "accent": true}]}, {"id": 25, "start": 26.3, "end": 27.64, "words": [{"text": "they", "start": 26.3, "end": 26.9, "accent": false}, {"text": "hate", "start": 26.9, "end": 27.14, "accent": false}, {"text": "zero", "start": 27.14, "end": 27.62, "accent": true}]}, {"id": 26, "start": 27.62, "end": 28.76, "words": [{"text": "autonomy,", "start": 27.62, "end": 28.2, "accent": true}, {"text": "capped", "start": 28.2, "end": 28.74, "accent": true}]}, {"id": 27, "start": 28.74, "end": 30.1, "words": [{"text": "upside,", "start": 28.74, "end": 29.22, "accent": true}, {"text": "and", "start": 29.22, "end": 29.82, "accent": false}, {"text": "spending", "start": 29.82, "end": 30.08, "accent": false}]}, {"id": 28, "start": 30.08, "end": 31.06, "words": [{"text": "40", "start": 30.08, "end": 30.58, "accent": true}, {"text": "hours", "start": 30.58, "end": 30.88, "accent": true}, {"text": "on", "start": 30.88, "end": 31.04, "accent": false}]}, {"id": 29, "start": 31.04, "end": 31.64, "words": [{"text": "work", "start": 31.04, "end": 31.26, "accent": false}, {"text": "they", "start": 31.26, "end": 31.44, "accent": false}, {"text": "don't", "start": 31.44, "end": 31.62, "accent": false}]}, {"id": 30, "start": 31.62, "end": 32.58, "words": [{"text": "own.", "start": 31.62, "end": 31.82, "accent": true}, {"text": "that's", "start": 32.2, "end": 32.44, "accent": false}, {"text": "why", "start": 32.44, "end": 32.56, "accent": false}]}, {"id": 31, "start": 32.56, "end": 33.56, "words": [{"text": "smart", "start": 32.56, "end": 32.84, "accent": true}, {"text": "builders", "start": 32.84, "end": 33.28, "accent": true}, {"text": "treat", "start": 33.28, "end": 33.54, "accent": false}]}, {"id": 32, "start": 33.54, "end": 35.14, "words": [{"text": "a", "start": 33.54, "end": 33.68, "accent": false}, {"text": "9-to-5", "start": 33.68, "end": 34.88, "accent": true}, {"text": "like", "start": 34.88, "end": 35.12, "accent": false}]}, {"id": 33, "start": 35.12, "end": 36.06, "words": [{"text": "a", "start": 35.12, "end": 35.24, "accent": false}, {"text": "silent", "start": 35.24, "end": 35.58, "accent": true}, {"text": "investor.", "start": 35.58, "end": 36.04, "accent": true}]}, {"id": 34, "start": 36.04, "end": 37.48, "words": [{"text": "your", "start": 36.04, "end": 36.64, "accent": false}, {"text": "salary", "start": 36.64, "end": 37.06, "accent": true}, {"text": "pays", "start": 37.06, "end": 37.46, "accent": false}]}, {"id": 35, "start": 37.46, "end": 37.94, "words": [{"text": "the", "start": 37.46, "end": 37.68, "accent": false}, {"text": "rent,", "start": 37.68, "end": 37.92, "accent": true}]}, {"id": 36, "start": 37.92, "end": 39.54, "words": [{"text": "kills", "start": 37.92, "end": 38.52, "accent": true}, {"text": "survival", "start": 38.52, "end": 39.0, "accent": false}, {"text": "panic,", "start": 39.0, "end": 39.52, "accent": true}]}, {"id": 37, "start": 39.52, "end": 40.34, "words": [{"text": "and", "start": 39.52, "end": 39.98, "accent": false}, {"text": "funds", "start": 39.98, "end": 40.16, "accent": false}, {"text": "your", "start": 40.16, "end": 40.32, "accent": false}]}, {"id": 38, "start": 40.32, "end": 41.24, "words": [{"text": "side", "start": 40.32, "end": 40.62, "accent": true}, {"text": "bets", "start": 40.62, "end": 40.84, "accent": true}, {"text": "without", "start": 40.84, "end": 41.22, "accent": false}]}, {"id": 39, "start": 41.22, "end": 42.14, "words": [{"text": "going", "start": 41.22, "end": 41.56, "accent": false}, {"text": "broke.", "start": 41.56, "end": 41.98, "accent": true}]}, {"id": 40, "start": 42.36, "end": 43.74, "words": [{"text": "a", "start": 42.36, "end": 42.46, "accent": false}, {"text": "9-to-5", "start": 42.46, "end": 43.56, "accent": true}, {"text": "isn't", "start": 43.56, "end": 43.72, "accent": false}]}, {"id": 41, "start": 43.72, "end": 44.36, "words": [{"text": "a", "start": 43.72, "end": 43.8, "accent": false}, {"text": "life", "start": 43.8, "end": 44.0, "accent": true}, {"text": "sentence.", "start": 44.0, "end": 44.34, "accent": true}]}, {"id": 42, "start": 44.34, "end": 45.78, "words": [{"text": "it's", "start": 44.34, "end": 45.14, "accent": false}, {"text": "a", "start": 45.14, "end": 45.16, "accent": false}, {"text": "launchpad,", "start": 45.16, "end": 45.76, "accent": true}]}, {"id": 43, "start": 45.76, "end": 46.52, "words": [{"text": "if", "start": 45.76, "end": 46.18, "accent": false}, {"text": "you", "start": 46.18, "end": 46.28, "accent": false}, {"text": "stop", "start": 46.28, "end": 46.5, "accent": false}]}, {"id": 44, "start": 46.5, "end": 47.7, "words": [{"text": "spending", "start": 46.5, "end": 46.88, "accent": false}, {"text": "every", "start": 46.88, "end": 47.32, "accent": false}, {"text": "dollar", "start": 47.32, "end": 47.68, "accent": true}]}, {"id": 45, "start": 47.68, "end": 48.56, "words": [{"text": "and", "start": 47.68, "end": 48.0, "accent": false}, {"text": "start", "start": 48.0, "end": 48.24, "accent": false}, {"text": "building", "start": 48.24, "end": 48.54, "accent": false}]}, {"id": 46, "start": 48.54, "end": 49.76, "words": [{"text": "leverage", "start": 48.54, "end": 48.96, "accent": true}, {"text": "after", "start": 48.96, "end": 49.28, "accent": true}, {"text": "hours", "start": 49.28, "end": 49.54, "accent": true}]}];
+        const tl = gsap.timeline({ paused: true });
+        const stage = document.querySelector('[data-composition-id="captions"] #caption-stage');
+
+        CAPTION_BEATS.forEach((beat) => {
+          const line = document.createElement("div");
+          line.className = "caption-line";
+          const spans = beat.words.map((w) => {
+            const sp = document.createElement("span");
+            sp.className = "cap-word";
+            sp.textContent = w.text;
+            line.appendChild(sp);
+            return { el: sp, word: w };
+          });
+          stage.appendChild(line);
+
+          tl.set(line, { visibility: "visible", opacity: 0, y: 10 }, beat.start);
+          tl.to(line, { opacity: 1, y: 0, duration: 0.09, ease: "power2.out" }, beat.start);
+          spans.forEach(({ el, word }) => {
+            tl.set(el, { color: word.accent ? "#e8b84b" : "#f5f0e6" }, word.start);
+          });
+          const fadeOutAt = Math.max(beat.start + 0.09, beat.end - 0.07);
+          tl.to(line, { opacity: 0, y: -4, duration: 0.07, ease: "power2.in" }, fadeOutAt);
+          tl.set(line, { visibility: "hidden" }, beat.end);
+        });
+
+        const outro = '[data-composition-id="captions"] #outro-stamp';
+        tl.set(outro, { visibility: "visible", opacity: 0, y: 10 }, 49.65);
+        tl.to(outro, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 49.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["captions"] = tl;
+      })();
+    </script>
+  </div>
+</template>

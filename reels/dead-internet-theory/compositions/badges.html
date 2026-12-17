@@ -1,0 +1,114 @@
+<template id="badges-template">
+  <div data-composition-id="badges" data-width="1080" data-height="1920" data-duration="107.55">
+    <div class="badge-stage" data-layout-allow-safe-zone="true">
+      <div id="badge-1" class="top-badge">
+        <span class="badge-kicker">FILE 01 // LATE NIGHT SCROLL</span>
+        <span class="badge-title">WHO IS ON THE OTHER SIDE?</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-2" class="top-badge">
+        <span class="badge-kicker">CONCEPT // ORIGIN</span>
+        <span class="badge-title">THE DEAD INTERNET THEORY</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-3" class="top-badge">
+        <span class="badge-kicker">INVESTIGATION // PATTERN AUDIT</span>
+        <span class="badge-title">WHY DOES IT FEEL REAL?</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-4" class="top-badge">
+        <span class="badge-kicker">VERIFIED RESEARCH // DATA</span>
+        <span class="badge-title">THE ACTUAL EVIDENCE</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-5" class="top-badge">
+        <span class="badge-kicker">REALITY CHECK // NUANCE</span>
+        <span class="badge-title">IS IT ACTUALLY DEAD?</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-6" class="top-badge">
+        <span class="badge-kicker">AI AGENTS // SCALE</span>
+        <span class="badge-title">WHAT HAPPENS NEXT?</span>
+        <div class="badge-bar"></div>
+      </div>
+      <div id="badge-7" class="top-badge">
+        <span class="badge-kicker">FINAL THOUGHT</span>
+        <span class="badge-title">LOOK CLOSER</span>
+        <div class="badge-bar"></div>
+      </div>
+    </div>
+    <style>
+      [data-composition-id="badges"] .badge-stage {
+        position: absolute;
+        top: 185px;
+        left: 90px;
+        width: 900px;
+        height: 155px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-composition-id="badges"] .top-badge {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        max-width: 880px;
+      }
+      [data-composition-id="badges"] .badge-kicker {
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6de0ff;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.96);
+      }
+      [data-composition-id="badges"] .badge-title {
+        font-family: "Oswald", "League Gothic", "Inter", sans-serif;
+        font-size: 62px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.04;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.96);
+      }
+      [data-composition-id="badges"] .badge-bar {
+        width: 260px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(109, 224, 255, 0), #6de0ff, #ff3b5c, rgba(255, 59, 92, 0));
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        function showBadge(sel, start, end) {
+          const el = '[data-composition-id="badges"] ' + sel;
+          const bar = el + ' .badge-bar';
+          tl.set(el, { visibility: "visible", opacity: 0, scale: 0.90, y: 10 }, start);
+          tl.to(el, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "power3.out" }, start);
+          tl.fromTo(bar, { scaleX: 0.1, transformOrigin: "center center" }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, start + 0.05);
+          tl.to(el, { opacity: 0, scale: 0.96, y: -6, duration: 0.12, ease: "power2.in" }, end - 0.12);
+          tl.set(el, { visibility: "hidden" }, end);
+        }
+        showBadge("#badge-1", 0.90, 5.75);
+        showBadge("#badge-2", 8.45, 22.45);
+        showBadge("#badge-3", 22.75, 38.90);
+        showBadge("#badge-4", 39.15, 59.35);
+        showBadge("#badge-5", 59.60, 79.55);
+        showBadge("#badge-6", 79.80, 97.30);
+        showBadge("#badge-7", 97.55, 107.45);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["badges"] = tl;
+      })();
+    </script>
+  </div>
+</template>

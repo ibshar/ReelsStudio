@@ -1,0 +1,123 @@
+1
+00:00:00,850 --> 00:00:05,770
+Here's a disturbing thought. What if most of the people you're interacting with on the internet aren't actually people?
+
+2
+00:00:08,550 --> 00:00:10,990
+This idea is called the dead internet theory.
+
+3
+00:00:11,270 --> 00:00:14,770
+It suggests that a growing portion of the internet is no longer driven by real people,
+
+4
+00:00:15,130 --> 00:00:18,150
+but by bots, automated accounts, and AI-generated content.
+
+5
+00:00:18,550 --> 00:00:22,050
+According to its more extreme version, much of what we see online is artificial.
+
+6
+00:00:22,990 --> 00:00:26,750
+And honestly, there's a reason this theory feels increasingly believable.
+
+7
+00:00:27,150 --> 00:00:30,130
+Think about it. You see hundreds of comments repeating the same opinions.
+
+8
+00:00:30,130 --> 00:00:32,070
+Fake-looking accounts promoting products.
+
+9
+00:00:32,490 --> 00:00:34,510
+Websites filled with generic AI articles,
+
+10
+00:00:34,950 --> 00:00:38,510
+and videos generating thousands of interactions through automated engagement.
+
+11
+00:00:39,010 --> 00:00:40,650
+But here's where things get interesting.
+
+12
+00:00:41,070 --> 00:00:43,850
+According to Thales 2025, Imperva Badbot Report,
+
+13
+00:00:44,290 --> 00:00:48,270
+automated traffic accounted for 51% of global web traffic in 2024.
+
+14
+00:00:48,750 --> 00:00:50,590
+In research from the internet archive, Stanford,
+
+15
+00:00:50,950 --> 00:00:53,390
+and Imperial College London found that by mid 2025,
+
+16
+00:00:54,030 --> 00:00:58,910
+roughly 35% of newly published websites were classified as AI-generated or AI-assisted.
+
+17
+00:00:59,590 --> 00:01:02,190
+So, are we already living in a dead internet?
+
+18
+00:01:02,590 --> 00:01:04,390
+Not exactly. Search engines need bots.
+
+19
+00:01:05,010 --> 00:01:06,190
+Websites use automation.
+
+20
+00:01:06,630 --> 00:01:10,710
+An AI-generated content doesn't automatically mean fake information or fake people.
+
+21
+00:01:11,010 --> 00:01:15,710
+There is no conclusive evidence that the majority of online conversations are secretly controlled by bots,
+
+22
+00:01:16,050 --> 00:01:19,190
+or that one coordinated operation is manufacturing the entire internet.
+
+23
+00:01:19,890 --> 00:01:23,770
+The real danger might not be that AI replaces every human online.
+
+24
+00:01:24,070 --> 00:01:26,970
+It's that AI makes producing fake content, fake engagement,
+
+25
+00:01:26,970 --> 00:01:30,230
+and convincing fake identities incredibly cheap and easy.
+
+26
+00:01:30,850 --> 00:01:32,670
+And as AI agents become more capable,
+
+27
+00:01:33,030 --> 00:01:36,890
+telling whether you're interacting with a human or a machine could become increasingly difficult.
+
+28
+00:01:37,690 --> 00:01:39,390
+Maybe the internet isn't dead yet.
+
+29
+00:01:39,790 --> 00:01:43,790
+Maybe it's just becoming harder to tell who's actually alive on the other side of the screen.
+
+30
+00:01:44,170 --> 00:01:44,850
+So here's a question.
+
+31
+00:01:45,230 --> 00:01:47,550
+The last comment you read today, was it written by a human?
