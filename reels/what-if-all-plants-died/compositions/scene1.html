@@ -1,0 +1,192 @@
+<template id="scene1-template">
+  <div data-composition-id="scene1" data-width="1080" data-height="1920" data-duration="12.10">
+    <!-- Shot A: Vibrant Rainforest Canopy (0.00 - 7.12s) -->
+    <div id="s1-lush-wrap" class="photo-wrap" data-layout-allow-overflow="true">
+      <img id="s1-lush-img" class="photo-img" src="assets/media/s1_lush_forest.jpg" alt="" />
+      <div id="s1-desat-wash"></div>
+      <div class="photo-tint"></div>
+    </div>
+
+    <!-- Shot B: Dead Barren Forest Ash (7.12 - 12.10s) -->
+    <div id="s1-dead-wrap" class="photo-wrap" data-layout-allow-overflow="true" style="opacity:0;visibility:hidden;">
+      <img id="s1-dead-img" class="photo-img" src="assets/media/s1_dead_earth.jpg" alt="" />
+      <div class="photo-tint"></div>
+    </div>
+
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+      <defs>
+        <radialGradient id="s1-globe-grad" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#1e40af" />
+          <stop offset="65%" stop-color="#0f2557" />
+          <stop offset="100%" stop-color="#050a18" />
+        </radialGradient>
+        <clipPath id="s1-globe-clip">
+          <circle cx="0" cy="0" r="182" />
+        </clipPath>
+      </defs>
+
+      <!-- Top Biosphere Monitor Strip (Y: 375..445) -->
+      <g transform="translate(90, 375)" data-layout-allow-safe-zone="true">
+        <rect width="900" height="68" rx="14" fill="rgba(8, 12, 10, 0.84)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1.5" />
+        <text x="28" y="44" class="lbl-sm" fill="#34d399">GLOBAL FLORA INDEX</text>
+        <text id="s1-status-txt" x="872" y="44" text-anchor="end" class="lbl-sm" fill="#34d399">100% THRIVING</text>
+      </g>
+
+      <!-- Hero Macro Leaf Vector Turning Grey & Fracturing (Y: 500..1080, 0.4s - 7.1s) -->
+      <g transform="translate(540, 815)">
+        <g id="s1-leaf-group" opacity="0">
+          <!-- Leaf body -->
+          <path id="s1-leaf-fill" d="M 0,-230 C 140,-150 185,40 0,210 C -185,40 -140,-150 0,-230 Z" fill="rgba(34, 197, 94, 0.82)" stroke="#86efac" stroke-width="4" />
+          <!-- Ash grey overlay leaf -->
+          <path id="s1-leaf-grey" d="M 0,-230 C 140,-150 185,40 0,210 C -185,40 -140,-150 0,-230 Z" fill="rgba(120, 113, 108, 0.92)" stroke="#d6d3d1" stroke-width="3" opacity="0" />
+          <!-- Veins -->
+          <path d="M 0,-200 L 0,245 M 0,-95 L 85,-145 M 0,-20 L 110,-75 M 0,65 L 95,10 M 0,-95 L -85,-145 M 0,-20 L -110,-75 M 0,65 L -95,10" stroke="rgba(245,240,230,0.65)" stroke-width="3" fill="none" stroke-linecap="round" />
+          <!-- Fracture Cracks -->
+          <path id="s1-crack-1" d="M -95,-70 L -20,-35 L 35,-80 L 105,-20" stroke="#1c1917" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path id="s1-crack-2" d="M -110,35 L -30,5 L 15,75 L 85,40" stroke="#1c1917" stroke-width="5" fill="none" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Rapid Extinction Chips (Y: 1120..1235) -->
+      <g id="s1-chips" transform="translate(90, 1130)" data-layout-allow-safe-zone="true">
+        <g id="s1-c1" opacity="0">
+          <rect x="0" y="0" width="284" height="94" rx="14" fill="rgba(14, 16, 15, 0.90)" stroke="#fb7185" stroke-width="2" />
+          <text x="142" y="42" text-anchor="middle" class="chip-k" fill="#fb7185">TREES</text>
+          <text x="142" y="78" text-anchor="middle" class="chip-v" fill="#f5f0e6">VANISHED</text>
+        </g>
+        <g id="s1-c2" opacity="0">
+          <rect x="308" y="0" width="284" height="94" rx="14" fill="rgba(14, 16, 15, 0.90)" stroke="#fb7185" stroke-width="2" />
+          <text x="450" y="42" text-anchor="middle" class="chip-k" fill="#fb7185">GRASS</text>
+          <text x="450" y="78" text-anchor="middle" class="chip-v" fill="#f5f0e6">VANISHED</text>
+        </g>
+        <g id="s1-c3" opacity="0">
+          <rect x="616" y="0" width="284" height="94" rx="14" fill="rgba(14, 16, 15, 0.90)" stroke="#fb7185" stroke-width="2" />
+          <text x="758" y="42" text-anchor="middle" class="chip-k" fill="#fb7185">FLOWERS</text>
+          <text x="758" y="78" text-anchor="middle" class="chip-v" fill="#f5f0e6">GONE</text>
+        </g>
+      </g>
+
+      <!-- Smash-Cut 3D Earth Globe Turning Green -> Brown (7.12s - 12.10s, Y: 520..1040) -->
+      <g transform="translate(540, 750)">
+        <g id="s1-earth-group" opacity="0" visibility="hidden">
+          <circle cx="0" cy="0" r="212" fill="rgba(251, 113, 133, 0.14)" />
+          <circle cx="0" cy="0" r="182" fill="url(#s1-globe-grad)" stroke="rgba(245, 240, 230, 0.35)" stroke-width="2.5" />
+          <g clip-path="url(#s1-globe-clip)">
+            <!-- Brown Dead Continents Base -->
+            <g id="s1-brown-land">
+              <path d="M -135,-110 C -70,-130 -15,-85 -25,-20 C -55,20 -115,35 -140,-15 Z" fill="#78553a" />
+              <path d="M -90,35 C -30,25 5,80 -10,155 C -55,170 -95,120 -105,70 Z" fill="#6b4a31" />
+              <path d="M 35,-125 C 120,-135 165,-65 140,15 C 95,35 45,10 30,-55 Z" fill="#7c593c" />
+              <path d="M 45,45 C 110,35 155,95 120,150 C 75,165 35,125 45,45 Z" fill="#68462e" />
+            </g>
+            <!-- Green Continents Fading Out -->
+            <g id="s1-green-land">
+              <path d="M -135,-110 C -70,-130 -15,-85 -25,-20 C -55,20 -115,35 -140,-15 Z" fill="#22c55e" />
+              <path d="M -90,35 C -30,25 5,80 -10,155 C -55,170 -95,120 -105,70 Z" fill="#16a34a" />
+              <path d="M 35,-125 C 120,-135 165,-65 140,15 C 95,35 45,10 30,-55 Z" fill="#22c55e" />
+              <path d="M 45,45 C 110,35 155,95 120,150 C 75,165 35,125 45,45 Z" fill="#15803d" />
+            </g>
+            <!-- 3D Sphere Shading Highlight & Rim -->
+            <ellipse cx="-65" cy="-70" rx="140" ry="125" fill="rgba(255,255,255,0.09)" />
+            <circle cx="45" cy="40" r="182" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="45" />
+          </g>
+          <text x="0" y="232" text-anchor="middle" class="earth-cap" fill="#fb7185">VEGETATION: 0.0%</text>
+        </g>
+      </g>
+
+      <!-- Bottom Extinction Bar (Y: 1265..1375) -->
+      <g transform="translate(90, 1265)" data-layout-allow-safe-zone="true">
+        <rect width="900" height="96" rx="16" fill="rgba(10, 12, 11, 0.90)" stroke="rgba(245, 240, 230, 0.22)" stroke-width="1.5" />
+        <text x="30" y="40" class="lbl-sm" fill="#e8b84b">PHOTOSYNTHETIC BIOMASS</text>
+        <text id="s1-bio-pct" x="870" y="40" text-anchor="end" class="lbl-sm" fill="#34d399">100%</text>
+        <rect x="30" y="58" width="840" height="18" rx="9" fill="rgba(245, 240, 230, 0.12)" />
+        <rect id="s1-bio-bar" x="30" y="58" width="840" height="18" rx="9" fill="#34d399" />
+      </g>
+    </svg>
+
+    <style>
+      [data-composition-id="scene1"] .photo-wrap {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      [data-composition-id="scene1"] .photo-img {
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        transform-origin: center center;
+      }
+      [data-composition-id="scene1"] #s1-desat-wash {
+        position: absolute;
+        inset: 0;
+        background: rgba(65, 62, 58, 0.72);
+        opacity: 0;
+      }
+      [data-composition-id="scene1"] .photo-tint {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(8,10,9,0.88) 0%, rgba(8,10,9,0.34) 22%, rgba(8,10,9,0.18) 46%, rgba(8,10,9,0.38) 68%, rgba(8,10,9,0.92) 84%, rgba(8,10,9,0.98) 100%);
+      }
+      [data-composition-id="scene1"] svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      [data-composition-id="scene1"] .lbl-sm { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.04em; }
+      [data-composition-id="scene1"] .chip-k { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
+      [data-composition-id="scene1"] .chip-v { font-family: "Oswald", "Inter", sans-serif; font-size: 34px; font-weight: 700; letter-spacing: 0.04em; }
+      [data-composition-id="scene1"] .earth-cap { font-family: "Oswald", "Inter", sans-serif; font-size: 40px; font-weight: 700; letter-spacing: 0.08em; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const q = (s) => '[data-composition-id="scene1"] ' + s;
+
+        tl.fromTo(q("#s1-lush-img"), { scale: 1.0 }, { scale: 1.12, duration: 7.12, ease: "none" }, 0);
+        tl.fromTo(q("#s1-leaf-group"), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.0, duration: 0.6, ease: "power2.out" }, 0.35);
+        tl.to(q("#s1-leaf-group"), { scale: 1.08, duration: 3.4, ease: "none" }, 0.95);
+
+        // 4.16s - 6.8s: Leaf turns grey, cracks appear, chips pop
+        tl.to(q("#s1-leaf-grey"), { opacity: 1, duration: 1.6, ease: "power2.inOut" }, 4.15);
+        tl.to(q("#s1-desat-wash"), { opacity: 1, duration: 2.2, ease: "power1.inOut" }, 4.15);
+        tl.fromTo(q("#s1-crack-1"), { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 4.30);
+        tl.fromTo(q("#s1-crack-2"), { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 5.20);
+
+        tl.fromTo(q("#s1-c1"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.4)" }, 4.16);
+        tl.fromTo(q("#s1-c2"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.4)" }, 5.20);
+        tl.fromTo(q("#s1-c3"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.4)" }, 6.14);
+
+        // Leaf disintegrates right at 7.05s
+        tl.to(q("#s1-leaf-group"), { opacity: 0, scale: 1.24, duration: 0.25, ease: "power3.in" }, 6.88);
+
+        // Smash cut at 7.12s ("Gone.") to dead wasteland + green-to-brown Earth globe
+        tl.set(q("#s1-lush-wrap"), { opacity: 0, visibility: "hidden" }, 7.12);
+        tl.set(q("#s1-dead-wrap"), { opacity: 1, visibility: "visible" }, 7.12);
+        tl.fromTo(q("#s1-dead-img"), { scale: 1.08 }, { scale: 1.0, duration: 5.0, ease: "none" }, 7.12);
+
+        tl.set(q("#s1-earth-group"), { visibility: "visible", opacity: 0, scale: 0.90 }, 7.12);
+        tl.to(q("#s1-earth-group"), { opacity: 1, scale: 1.0, duration: 0.35, ease: "power3.out" }, 7.12);
+        tl.to(q("#s1-green-land"), { opacity: 0, duration: 1.5, ease: "power2.inOut" }, 7.18);
+        tl.to(q("#s1-bio-bar"), { scaleX: 0.02, transformOrigin: "left center", fill: "#fb7185", duration: 2.4, ease: "power2.inOut" }, 7.12);
+
+        tl.to(q("#s1-status-txt"), {
+          duration: 0.1,
+          onComplete: () => {
+            const s = document.querySelector(q("#s1-status-txt"));
+            const b = document.querySelector(q("#s1-bio-pct"));
+            if (s) { s.textContent = "0% · COLLAPSED"; s.setAttribute("fill", "#fb7185"); }
+            if (b) { b.textContent = "0%"; b.setAttribute("fill", "#fb7185"); }
+          },
+          onReverseComplete: () => {
+            const s = document.querySelector(q("#s1-status-txt"));
+            const b = document.querySelector(q("#s1-bio-pct"));
+            if (s) { s.textContent = "100% THRIVING"; s.setAttribute("fill", "#34d399"); }
+            if (b) { b.textContent = "100%"; b.setAttribute("fill", "#34d399"); }
+          }
+        }, 7.12);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene1"] = tl;
+      })();
+    </script>
+  </div>
+</template>

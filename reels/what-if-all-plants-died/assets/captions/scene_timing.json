@@ -1,0 +1,75 @@
+{
+  "total_duration": 116.182,
+  "scenes": [
+    {
+      "id": "scene1",
+      "title": "THE HOOK",
+      "start": 0.0,
+      "end": 12.12,
+      "duration": 12.12,
+      "speech_start": 0.18,
+      "speech_end": 11.67,
+      "text": "Imagine waking up tomorrow... and every single plant on Earth has disappeared. Every tree. Every blade of grass. Every flower. Gone. Sounds impossible? But what happens next could mean the end of life as we know it."
+    },
+    {
+      "id": "scene2",
+      "title": "THE FOOD CHAIN COLLAPSES",
+      "start": 12.12,
+      "end": 25.932,
+      "duration": 13.812,
+      "speech_start": 12.22,
+      "speech_end": 25.532,
+      "text": "Within days, the world's food system would begin collapsing. Herbivores would lose their primary food source. Cows, deer, rabbits and countless insects would struggle to survive. And when herbivores disappear, the predators that depend on them would be next."
+    },
+    {
+      "id": "scene3",
+      "title": "THE OXYGEN CRISIS",
+      "start": 25.932,
+      "end": 41.96,
+      "duration": 16.028,
+      "speech_start": 26.032,
+      "speech_end": 41.56,
+      "text": "But here's something even scarier. Plants and other photosynthetic organisms produce much of the oxygen we breathe. Without them, Earth's oxygen production would collapse. Don't worry, you wouldn't suffocate overnight. But over longer timescales, the balance of our atmosphere would become increasingly dangerous."
+    },
+    {
+      "id": "scene4",
+      "title": "THE OCEANS BEGIN TO DIE",
+      "start": 41.96,
+      "end": 58.97,
+      "duration": 17.01,
+      "speech_start": 42.06,
+      "speech_end": 58.57,
+      "text": "And the oceans wouldn't be spared. Tiny photosynthetic organisms called phytoplankton help produce a huge share of Earth's oxygen. They also form the foundation of marine food webs. Without photosynthetic life, ocean ecosystems would face catastrophic collapse. Fish, whales and countless marine species would be threatened."
+    },
+    {
+      "id": "scene5",
+      "title": "HUMAN CIVILIZATION COLLAPSES",
+      "start": 58.97,
+      "end": 77.461,
+      "duration": 18.491,
+      "speech_start": 59.07,
+      "speech_end": 77.061,
+      "text": "For humans, the consequences would be devastating. Crops would vanish. Livestock farming would collapse. Food shortages would trigger economic chaos, mass migration and conflict. Industries dependent on plants, from cotton to timber and medicines, would be severely disrupted. Modern civilization would face an unprecedented survival crisis."
+    },
+    {
+      "id": "scene6",
+      "title": "THE EARTH WITHOUT GREEN",
+      "start": 77.461,
+      "end": 96.421,
+      "duration": 18.96,
+      "speech_start": 77.561,
+      "speech_end": 95.971,
+      "text": "Without plants, carbon dioxide would also accumulate faster because one of Earth's biggest natural carbon sinks would be gone. Climate systems would change, ecosystems would unravel, and biodiversity would crash. Even the soil would suffer as roots disappeared and erosion increased. Earth wouldn't explode. It would slowly become a much harsher place to survive."
+    },
+    {
+      "id": "scene7",
+      "title": "THE EMOTIONAL ENDING",
+      "start": 96.421,
+      "end": 116.182,
+      "duration": 19.761,
+      "speech_start": 96.621,
+      "speech_end": 113.582,
+      "text": "Here's the truth: Plants aren't just part of nature. They're one of the foundations of life on Earth. They feed us, support ecosystems, regulate our climate and help maintain the air we breathe. So the next time you see a tree, remember... it's doing far more than just standing there. It's helping keep our planet alive."
+    }
+  ]
+}

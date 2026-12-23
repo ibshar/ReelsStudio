@@ -1,0 +1,86 @@
+<template id="badges-template">
+  <div data-composition-id="badges" data-width="1080" data-height="1920" data-duration="115.125">
+    <div class="badge-stage" data-layout-allow-safe-zone="true">
+      <div id="badge-1" class="chapter-header">
+        <div class="chapter-pill" style="color:#fb7185;background:rgba(239,68,68,0.18);border-color:rgba(251,113,133,0.62);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> MICROSOFT · 2026 REPORT</div>
+        <div class="chapter-title">THE YEAR MICROSOFT CRASHED</div>
+      </div>
+      <div id="badge-2" class="chapter-header">
+        <div class="chapter-pill" style="color:#38bdf8;background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.58);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> 01 · JAN – APR 2026</div>
+        <div class="chapter-title">EARLY WARNING SIGNS</div>
+      </div>
+      <div id="badge-3" class="chapter-header">
+        <div class="chapter-pill" style="color:#f59e0b;background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.58);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> 02 · JUN – SEP 2026</div>
+        <div class="chapter-title">CASCADING DISRUPTIONS</div>
+      </div>
+      <div id="badge-4" class="chapter-header">
+        <div class="chapter-pill" style="color:#fb7185;background:rgba(239,68,68,0.20);border-color:rgba(251,113,133,0.68);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> 03 · NOV 12–14, 2026</div>
+        <div class="chapter-title">GLOBAL M365 MELTDOWN</div>
+      </div>
+      <div id="badge-5" class="chapter-header">
+        <div class="chapter-pill" style="color:#f59e0b;background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.62);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> 04 · DEC 13–17, 2026</div>
+        <div class="chapter-title">AZURE &amp; AIRLINE FALLOUT</div>
+      </div>
+      <div id="badge-6" class="chapter-header">
+        <div class="chapter-pill" style="color:#38bdf8;background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.58);"><span class="ms-mini" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span> 05 · REDMOND TO THE WORLD</div>
+        <div class="chapter-title">THE MICROSOFT DEPENDENCY</div>
+      </div>
+    </div>
+    <style>
+      [data-composition-id="badges"] .badge-stage {
+        position: absolute; top: 180px; left: 90px; width: 900px; height: 155px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      [data-composition-id="badges"] .chapter-header {
+        position: absolute; display: flex; flex-direction: column; align-items: center;
+        gap: 10px; text-align: center; opacity: 0; visibility: hidden; max-width: 890px;
+      }
+      [data-composition-id="badges"] .chapter-pill {
+        display: inline-flex; align-items: center; gap: 12px;
+        padding: 7px 24px; border-radius: 999px; border-width: 1.5px; border-style: solid;
+        font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800;
+        letter-spacing: 0.09em; text-transform: uppercase;
+      }
+      [data-composition-id="badges"] .ms-mini {
+        display: inline-grid; grid-template-columns: 11px 11px; gap: 2px;
+      }
+      [data-composition-id="badges"] .ms-mini i {
+        display: block; width: 11px; height: 11px;
+      }
+      [data-composition-id="badges"] .chapter-title {
+        font-family: "Oswald", "League Gothic", "Inter", sans-serif;
+        font-size: 60px; font-weight: 700; letter-spacing: 0.03em; line-height: 1.04;
+        text-transform: uppercase; color: #f8fafc;
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.96);
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        function showBadge(sel, start, end, immediateStart) {
+          const el = '[data-composition-id="badges"] ' + sel;
+          if (immediateStart) {
+            tl.set(el, { visibility: "visible", opacity: 1, y: 0 }, start);
+          } else {
+            tl.set(el, { visibility: "visible", opacity: 0, y: 12 }, start);
+            tl.to(el, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, start);
+          }
+          tl.to(el, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in" }, end - 0.14);
+          tl.set(el, { visibility: "hidden" }, end);
+        }
+        showBadge("#badge-1", 0.00, 13.596, true);
+        showBadge("#badge-2", 13.686, 34.437, false);
+        showBadge("#badge-3", 34.527, 51.976, false);
+        showBadge("#badge-4", 52.066, 72.165, false);
+        showBadge("#badge-5", 72.255, 96.194, false);
+        const el6 = '[data-composition-id="badges"] #badge-6';
+        tl.set(el6, { visibility: "visible", opacity: 0, y: 12 }, 96.284);
+        tl.to(el6, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 96.284);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["badges"] = tl;
+      })();
+    </script>
+  </div>
+</template>
