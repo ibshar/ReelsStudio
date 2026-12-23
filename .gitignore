@@ -9,3 +9,4 @@ Export/*.webm
 !Export/.gitkeep
 *.mp4
 *.wav
+reels/
