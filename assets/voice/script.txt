@@ -1,9 +1,0 @@
-I fed an AI every search, message, and late-night habit from my last three years—and asked it to predict my 2027.
-
-In three seconds, it simulated ten thousand possible futures. Eighty-two percent ended in the exact same loop—more screen time, deeper burnout, and goals pushed another year.
-
-The chilling part wasn't that AI could guess my future. It was realizing I wasn't choosing 2027—my daily autopilot was.
-
-So I ran a counter-experiment. Every time the model predicted a distraction, I forced the opposite move. Within four weeks, its prediction confidence collapsed from ninety-four percent to pure noise.
-
-When AI predicts your 2027, it isn't reading your destiny. It's exposing your defaults. Break one loop today, and even the smartest algorithm goes blind.
