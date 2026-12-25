@@ -1,11 +1,13 @@
 ---
 trigger: always_on
-description: Mandatory ReelsStudio visual, transition, animation, typography, and sound design style sheet for every reel, supporting multiple distinct visual archetypes.
+description: Default ReelsStudio visual, transition, animation, typography, and sound design style sheet for every reel, supporting multiple distinct visual archetypes. Before creating a new video, always ask the user which style sheet to use (this file is the default).
 ---
 
-# ReelsStudio Master Style Sheet (Vertical 9:16 Reels)
+# ReelsStudio Master Style Sheet (Vertical 9:16 Reels — DEFAULT)
 
-Every reel built in this workspace MUST follow this unified style sheet. Target master output is **1080×1920 @ 30fps** (9:16 portrait), deterministic GSAP timelines, and **-14.2 LUFS** mastered stereo audio.
+> **Style Selection Rule (MANDATORY)**: This file (`reel-style.md`) is the **default** workspace style sheet. Whenever the user asks to create a new video (unless they already explicitly named a style in their prompt), **ask the user which style to use first** — listing `reel-style.md` **(default)** and `reel-style-teded.md` (and any other `reel-style-*.md` files in `.agents/rules/`). If the user chooses `reel-style-teded.md`, read and follow `.agents/rules/reel-style-teded.md` for visual identity, typography, transitions, animation cadence, pacing, and sound design instead of this sheet.
+
+Every reel built with this default style MUST follow this unified style sheet. Target master output is **1080×1920 @ 30fps** (9:16 portrait), deterministic GSAP timelines, and **-14.2 LUFS** mastered stereo audio.
 
 **Anti-Cookie-Cutter Rule (MANDATORY)**: Do NOT default every video to the same deep-navy cosmic starfield + cyan wireframe + perspective horizon grid + rounded karaoke pill template. Choose a visual archetype, color palette, background treatment, layout structure, and caption style tailored to the topic—and actively vary them across reels so each video feels bespoke.
 

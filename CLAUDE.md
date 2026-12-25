@@ -108,7 +108,11 @@ This workspace generates multiple Instagram Reels from individual prompts. **Nev
        --transcript-out reels/<reel-slug>/assets/captions/transcript.json
      ```
    - Reuse shared assets and references at the root: `Style Reference/`, `Raw Footage/`, and any shared assets under `assets/shared/` (never duplicate large shared libraries unnecessarily).
-   - Follow `.agents/rules/reel-style.md` for visual identity, transitions, animations, typography, and `-14.2 LUFS` sound design.
+   - **Ask Which Style to Use First (MANDATORY)**: Whenever asked to create a new video (unless the user already specified a style in their prompt), ask the user which style sheet to use before building:
+     - `.agents/rules/reel-style.md` — **Default** (Editorial Cinema, Cosmic Data Explainer, Minimalist Data, or Letterboxed; `-14.2 LUFS`).
+     - `.agents/rules/reel-style-teded.md` — **TED-Ed Animated Explainer** (hand-inked foreground characters, lineless painterly backgrounds, act-based tonal palettes, playful amber/red kinetic display lettering, hard/match cuts, modular acoustic score & diegetic foley; `-15.0` to `-14.2 LUFS`).
+     - *(Or any additional `.agents/rules/reel-style-*.md` file present.)*
+     Once confirmed, read and follow the selected style sheet. If the user says "default" or leaves it unspecified after being asked, use `.agents/rules/reel-style.md`.
 
 3. **Run HyperFrames commands against `reels/<reel-slug>`**:
    - Always pass the reel folder path (`reels/<reel-slug>`) to `hyperframes check`, `snapshot`, `preview`, and `render` instead of running root `npm run render` (which targets root `.` and `Export/output.mp4`).
@@ -125,7 +129,8 @@ This workspace generates multiple Instagram Reels from individual prompts. **Nev
 - `Raw Footage/` — shared source footage pool
 - `assets/shared/` — shared reusable fonts, SFX, BGM beds, or brand assets (when present)
 - `Export/` — final named MP4 outputs (never overwrite existing files)
-- `.agents/rules/reel-style.md` — mandatory ReelsStudio style sheet
+- `.agents/rules/reel-style.md` — **default** ReelsStudio style sheet (Editorial Cinema / Cosmic / Minimalist / Letterboxed)
+- `.agents/rules/reel-style-teded.md` — optional TED-Ed-inspired animated storytelling style sheet
 
 ## Linting — ALWAYS RUN AFTER CHANGES
 
